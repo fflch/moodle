@@ -39,7 +39,8 @@
         "fflch/moodle-theme_fflch": "^1.0",
         "moodle/composer-installer": "*",
         "moodle/moodle": "^5.3",
-        "moodle/moodle-composer-scaffold": "*"
+        "moodle/moodle-composer-scaffold": "*",
+        "uspdev/moodle-block_extensao": "^1.0"
     },
     "minimum-stability": "stable",
     "config": {
@@ -48,7 +49,8 @@
         },
         "allow-plugins": {
             "moodle/composer-installer": true,
-            "moodle/moodle-composer-scaffold": true
+            "moodle/moodle-composer-scaffold": true,
+            "composer/installers": false
         },
         "audit": {
             "block-insecure": false
