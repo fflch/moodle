@@ -600,16 +600,16 @@
         },
         {
             "name": "fflch/moodle-auth_senhaunica",
-            "version": "1.0.0",
+            "version": "1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/fflch/moodle-auth_senhaunica.git",
-                "reference": "c7d862a58f0631295c5aae6a4409a8994d241aa8"
+                "reference": "13e40d112bd3a242ffef981f63d2875c269f31c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fflch/moodle-auth_senhaunica/zipball/c7d862a58f0631295c5aae6a4409a8994d241aa8",
-                "reference": "c7d862a58f0631295c5aae6a4409a8994d241aa8",
+                "url": "https://api.github.com/repos/fflch/moodle-auth_senhaunica/zipball/13e40d112bd3a242ffef981f63d2875c269f31c5",
+                "reference": "13e40d112bd3a242ffef981f63d2875c269f31c5",
                 "shasum": ""
             },
             "require": {
@@ -640,9 +640,9 @@
             ],
             "support": {
                 "issues": "https://github.com/fflch/moodle-auth_senhaunica/issues",
-                "source": "https://github.com/fflch/moodle-auth_senhaunica/tree/1.0.0"
+                "source": "https://github.com/fflch/moodle-auth_senhaunica/tree/1.0.1"
             },
-            "time": "2026-12-18T16:58:46+00:00"
+            "time": "2026-12-18T18:46:36+00:00"
         },
         {
             "name": "fflch/moodle-theme_fflch",
