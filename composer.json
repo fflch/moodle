@@ -35,6 +35,7 @@
     ],
     "require": {
         "catalyst/moodle-tool_objectfs": "2026102102",
+        "fflch/moodle-auth_senhaunica": "^1.0",
         "fflch/moodle-theme_fflch": "^1.0",
         "moodle/composer-installer": "*",
         "moodle/moodle": "^5.3",
