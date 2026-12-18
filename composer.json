@@ -11,9 +11,10 @@
         }
     ],
     "require": {
+        "fflch/moodle-theme_fflch": "^1.0",
         "moodle/composer-installer": "*",
-        "moodle/moodle-composer-scaffold": "*",
-        "moodle/moodle": "^5.3"
+        "moodle/moodle": "^5.3",
+        "moodle/moodle-composer-scaffold": "*"
     },
     "minimum-stability": "stable",
     "config": {
