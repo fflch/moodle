@@ -1,6 +1,6 @@
 {
     "name": "fflch/moodle",
-    "description": "Moodle (instalação via Composer, baseada em moodle/seed) com o plugin VPL",
+    "description": "Moodle (instalação via Composer, baseada em moodle/seed)",
     "type": "project",
     "license": "GPL-3.0-or-later",
     "repositories": [
@@ -8,33 +8,12 @@
             "name": "Moodle Package Repository",
             "type": "composer",
             "url": "https://moodle.org"
-        },
-        {
-            "name": "vpl",
-            "type": "package",
-            "package": {
-                "name": "jcrodriguez-dis/moodle-mod_vpl",
-                "description": "VPL - Virtual Programming Lab (mod_vpl)",
-                "version": "5.0.3",
-                "type": "moodle-mod",
-                "license": "GPL-3.0-or-later",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/jcrodriguez-dis/moodle-mod_vpl.git",
-                    "reference": "e98d6bec375daf9853ab77eb07f47062760ae621"
-                },
-                "require": {
-                    "moodle/moodle": "*",
-                    "moodle/composer-installer": "*"
-                }
-            }
         }
     ],
     "require": {
         "moodle/composer-installer": "*",
         "moodle/moodle-composer-scaffold": "*",
-        "moodle/moodle": "^5.3",
-        "jcrodriguez-dis/moodle-mod_vpl": "5.0.3"
+        "moodle/moodle": "^5.3"
     },
     "minimum-stability": "stable",
     "config": {

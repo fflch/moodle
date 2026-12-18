@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b8fdafc66d764205a423b30afef2f9a3",
+    "content-hash": "076d0c5272a6ee18449b59e87de695fd",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -919,24 +919,6 @@
                 "source": "https://github.com/mtibben/html2text/tree/4.3.2"
             },
             "time": "2024-08-20T02:43:29+00:00"
-        },
-        {
-            "name": "jcrodriguez-dis/moodle-mod_vpl",
-            "version": "5.0.3",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jcrodriguez-dis/moodle-mod_vpl.git",
-                "reference": "e98d6bec375daf9853ab77eb07f47062760ae621"
-            },
-            "require": {
-                "moodle/composer-installer": "*",
-                "moodle/moodle": "*"
-            },
-            "type": "moodle-mod",
-            "license": [
-                "GPL-3.0-or-later"
-            ],
-            "description": "VPL - Virtual Programming Lab (mod_vpl)"
         },
         {
             "name": "kevinrob/guzzle-cache-middleware",
@@ -4485,5 +4467,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.6.0"
 }

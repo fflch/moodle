@@ -1,4 +1,4 @@
-# Moodle (Composer) + VPL
+# Moodle (Composer)
 
 Moodle 5.3.x instalado com Composer, do jeito que a documentação oficial
 recomenda ([Composer support](https://moodledev.io/docs/guides/composer)).
@@ -6,17 +6,15 @@ O equivalente ao `composer create-project drupal/recommended-project` do Drupal 
 
     composer create-project moodle/seed meu-moodle
 
-Este repositório já é esse projeto, com o plugin
-[VPL – Virtual Programming Lab](https://github.com/jcrodriguez-dis/moodle-mod_vpl) (`mod_vpl`) adicionado.
+Este repositório já é esse projeto.
 
 ## Estrutura
 
-    composer.json      # moodle/moodle + composer-installer + scaffold + mod_vpl
+    composer.json      # moodle/moodle + composer-installer + scaffold
     composer.lock
     config.php         # config do Moodle, lida de variáveis de ambiente (MOODLE_*)
     moodle/            # gerado pelo composer (não versionado)
     moodle/public/     # web root (a partir do Moodle 5.1)
-    moodle/public/mod/vpl
     vendor/            # gerado pelo composer (não versionado)
     msh                # atalho gerado para moodle/bin/moodle
 
@@ -72,32 +70,14 @@ Recomeçar do zero:
 
 O `composer.json` aceita `^5.3`. Para mudar de versão maior, edite a restrição, por exemplo `"moodle/moodle": "^5.4"`.
 
-### VPL
-
-O VPL não está no Packagist nem no repositório de pacotes do moodle.org, e as tags do GitHub
-estão desatualizadas (a última é v4.4.0-RC2). Por isso ele está declarado como repositório
-`package` no `composer.json`, apontando para um commit do `master`
-(`release = 5.0.3` no `version.php`). Declarar o pacote assim também resolve outro problema: o
-`composer.json` original do VPL não depende de `moodle/moodle`, então o Composer
-poderia instalar o plugin antes do core, e o core apagaria a pasta.
-
-Para atualizar o VPL, troque `version` e `source.reference` (hash do commit) no bloco `vpl` do
-`composer.json`, ajuste a versão em `require` e rode:
-
-    docker compose exec moodle composer update jcrodriguez-dis/moodle-mod_vpl
-
-Para executar e avaliar código, o VPL precisa de um **servidor de execução**
-([vpl-jail-system](https://vpl.dis.ulpgc.es/documentation/installation)), configurado em
-*Administração do site → Plugins → Módulos de atividade → VPL → Execution servers*.
-Esse servidor não faz parte deste compose.
-
-### Outros plugins
+### Plugins
 
 Plugins que seguem o padrão do Moodle (`type: moodle-<tipo>`, nome `vendor/moodle-<tipo>_<nome>`):
 
     composer require vendor/moodle-block_exemplo
 
-Plugins só disponíveis no git: declare como fizemos com o VPL (repositório `package`), ou como
+Plugins só disponíveis no git: declare um repositório `package` no `composer.json` (com
+`type: moodle-<tipo>` e `require` de `moodle/moodle`, para o core ser instalado antes), ou um
 repositório `vcs` se o `composer.json` deles já depender de `moodle/moodle`.
 
 ## Imagem Docker (produção)

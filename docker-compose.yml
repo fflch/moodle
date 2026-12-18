@@ -23,8 +23,6 @@ services:
       - moodle-network
     volumes:
       - ./:/var/www/html
-      # tema FFLCH em desenvolvimento (repositório próprio, ao lado deste)
-      - ../fflchmoodletheme:/var/www/html/moodle/public/theme/fflchmoodletheme
       - moodledata:/var/www/moodledata
     environment: *moodle-env
     user: "${UID:-1000}:${GID:-1000}"
@@ -39,8 +37,6 @@ services:
       - moodle-network
     volumes:
       - ./:/var/www/html
-      # tema FFLCH em desenvolvimento (repositório próprio, ao lado deste)
-      - ../fflchmoodletheme:/var/www/html/moodle/public/theme/fflchmoodletheme
       - moodledata:/var/www/moodledata
     environment: *moodle-env
     user: "${UID:-1000}:${GID:-1000}"
