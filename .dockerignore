@@ -1,0 +1,9 @@
+.git
+.github
+vendor
+moodle
+msh
+moodledata
+docker-compose.yml
+README.md
+.env

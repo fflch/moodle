@@ -1,0 +1,110 @@
+x-moodle-env: &moodle-env
+  HOME: /tmp
+  MOODLE_WWWROOT: http://localhost:8000
+  MOODLE_DATAROOT: /var/www/moodledata
+  MOODLE_DB_TYPE: mariadb
+  MOODLE_DB_HOST: mariadb
+  MOODLE_DB_NAME: moodle
+  MOODLE_DB_USER: moodle
+  MOODLE_DB_PASS: moodle
+  MOODLE_SMTP_HOST: mailpit:1025
+  MOODLE_DEBUG: "1"
+
+services:
+  moodle:
+    build: .
+    image: moodle:dev
+    container_name: moodle
+    ports:
+      - "8000:80"
+    depends_on:
+      - mariadb
+    networks:
+      - moodle-network
+    volumes:
+      - ./:/var/www/html
+      # tema FFLCH em desenvolvimento (repositório próprio, ao lado deste)
+      - ../fflchmoodletheme:/var/www/html/moodle/public/theme/fflchmoodletheme
+      - moodledata:/var/www/moodledata
+    environment: *moodle-env
+    user: "${UID:-1000}:${GID:-1000}"
+
+  # cron do Moodle (a cada minuto)
+  cron:
+    image: moodle:dev
+    container_name: moodle_cron
+    depends_on:
+      - moodle
+    networks:
+      - moodle-network
+    volumes:
+      - ./:/var/www/html
+      # tema FFLCH em desenvolvimento (repositório próprio, ao lado deste)
+      - ../fflchmoodletheme:/var/www/html/moodle/public/theme/fflchmoodletheme
+      - moodledata:/var/www/moodledata
+    environment: *moodle-env
+    user: "${UID:-1000}:${GID:-1000}"
+    entrypoint: ["sh", "-c", "while true; do [ -f /var/www/html/moodle/public/index.php ] && php /var/www/html/moodle/admin/cli/cron.php; sleep 60; done"]
+
+  mariadb:
+    image: mariadb:11
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_allowed_packet=1024M
+    container_name: moodle_mariadb
+    restart: always
+    environment:
+      MYSQL_DATABASE: moodle
+      MYSQL_USER: moodle
+      MYSQL_PASSWORD: moodle
+      MYSQL_ROOT_PASSWORD: moodle
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - moodle-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: moodle_phpmyadmin
+    restart: always
+    depends_on:
+      - mariadb
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: moodle
+    networks:
+      - moodle-network
+
+  # No /etc/hosts do seu computador colocar a linha `127.0.0.1 auth.local`
+  senhaunica-faker:
+    image: uspdev/senhaunica-faker
+    container_name: moodle_senhaunica-faker
+    ports:
+      - "3141:3141"
+    environment:
+      - APP_URL=http://auth.local:3141
+    networks:
+      moodle-network:
+        aliases:
+          - auth.local
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: moodle_mailpit
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Interface Web
+    networks:
+      - moodle-network
+
+networks:
+  moodle-network:
+
+volumes:
+  mariadb_data:
+  moodledata:
