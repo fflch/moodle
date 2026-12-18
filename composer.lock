@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1972f70f78244830fb4e5eab2c8e3178",
+    "content-hash": "ca9f72fa26850cfe7196a53f372b1378",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -156,6 +156,27 @@
                 "source": "https://github.com/aws/aws-sdk-php/tree/3.369.22"
             },
             "time": "2026-01-28T19:19:00+00:00"
+        },
+        {
+            "name": "catalyst/moodle-tool_objectfs",
+            "version": "2026102102",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/catalyst/moodle-tool_objectfs.git",
+                "reference": "71abbbba97649d537c13ed0a35d2b8034061438b"
+            },
+            "require": {
+                "moodle/composer-installer": "*",
+                "moodle/moodle": "*"
+            },
+            "type": "moodle-tool",
+            "extra": {
+                "installer-name": "objectfs"
+            },
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Object File System (tool_objectfs): arquivos do Moodle em S3"
         },
         {
             "name": "composer/ca-bundle",

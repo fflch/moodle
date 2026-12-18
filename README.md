@@ -105,7 +105,31 @@ com variáveis de ambiente:
 | `MOODLE_REVERSEPROXY` | (vazio)                 |
 | `MOODLE_SMTP_HOST`    | (vazio), ex.: `smtp:25` |
 | `MOODLE_NOREPLY`      | `noreply@localhost`     |
+| `MOODLE_SMTP_USER`    | (vazio): sem autenticação SMTP |
+| `MOODLE_SMTP_PASS`    | (vazio)                 |
+| `MOODLE_SMTP_SECURE`  | `tls`                   |
+| `MOODLE_REDIS_HOST`   | (vazio): sessões no banco/disco; com valor, sessões no redis |
+| `MOODLE_REDIS_PORT`   | `6379`                  |
+| `MOODLE_S3_BUCKET`    | (vazio): arquivos no disco; com valor, arquivos no S3 (tool_objectfs) |
+| `MOODLE_S3_KEY`       | (vazio)                 |
+| `MOODLE_S3_SECRET`    | (vazio)                 |
+| `MOODLE_S3_ENDPOINT`  | (vazio), ex.: `http://10.2.0.109:3900` (Garage) |
+| `MOODLE_S3_REGION`    | `garage`                |
 | `MOODLE_DEBUG`        | (vazio)                 |
 
 Monte um volume persistente em `/var/www/moodledata` e rode o cron
 (`php /var/www/html/moodle/admin/cli/cron.php`) a cada minuto.
+
+### Arquivos no S3 (Garage)
+
+Com `MOODLE_S3_BUCKET` definido, o [tool_objectfs](https://github.com/catalyst/moodle-tool_objectfs)
+guarda os arquivos do Moodle (o `filedir`) num bucket **privado**: todo download passa pelo
+`pluginfile.php`, que confere as permissões. Cache, temp e sessões continuam no dataroot.
+Arquivos novos ficam primeiro no disco; a tarefa agendada do objectfs (cron) envia para o
+bucket e apaga a cópia local depois de 10 minutos (`consistencydelay`).
+
+Use o endpoint por **IP** (ex.: `http://10.2.0.109:3900`): assim o SDK da AWS usa
+endereços path-style (`http://ip:porta/bucket/chave`), que é o que o Garage aceita. Com nome
+de domínio ele usaria `bucket.dominio`, e o Garage precisaria de `root_domain` e DNS curinga.
+
+A stack de produção fica no repositório `fflch/traefik` (`stacks/moodle.yml`).

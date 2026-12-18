@@ -8,9 +8,33 @@
             "name": "Moodle Package Repository",
             "type": "composer",
             "url": "https://moodle.org"
+        },
+        {
+            "name": "objectfs",
+            "type": "package",
+            "package": {
+                "name": "catalyst/moodle-tool_objectfs",
+                "description": "Object File System (tool_objectfs): arquivos do Moodle em S3",
+                "version": "2026102102",
+                "type": "moodle-tool",
+                "license": "GPL-3.0-or-later",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/catalyst/moodle-tool_objectfs.git",
+                    "reference": "71abbbba97649d537c13ed0a35d2b8034061438b"
+                },
+                "require": {
+                    "moodle/moodle": "*",
+                    "moodle/composer-installer": "*"
+                },
+                "extra": {
+                    "installer-name": "objectfs"
+                }
+            }
         }
     ],
     "require": {
+        "catalyst/moodle-tool_objectfs": "2026102102",
         "fflch/moodle-theme_fflch": "^1.0",
         "moodle/composer-installer": "*",
         "moodle/moodle": "^5.3",

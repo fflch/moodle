@@ -40,10 +40,46 @@ if ($env('MOODLE_REVERSEPROXY')) {
     $CFG->reverseproxy = true;
 }
 
-// SMTP (no ambiente dev aponta para o mailpit).
+// SMTP (no ambiente dev aponta para o mailpit, sem autenticação).
 if ($env('MOODLE_SMTP_HOST')) {
     $CFG->smtphosts = $env('MOODLE_SMTP_HOST');
     $CFG->noreplyaddress = $env('MOODLE_NOREPLY', 'noreply@localhost');
+    if ($env('MOODLE_SMTP_USER')) {
+        $CFG->smtpuser   = $env('MOODLE_SMTP_USER');
+        $CFG->smtppass   = $env('MOODLE_SMTP_PASS', '');
+        $CFG->smtpsecure = $env('MOODLE_SMTP_SECURE', 'tls');
+    }
+}
+
+// Sessões no redis (produção, com mais de uma réplica do app).
+if ($env('MOODLE_REDIS_HOST')) {
+    $CFG->session_handler_class = '\core\session\redis';
+    $CFG->session_redis_host = $env('MOODLE_REDIS_HOST');
+    $CFG->session_redis_port = (int) $env('MOODLE_REDIS_PORT', 6379);
+    $CFG->session_redis_prefix = 'moodle_sess_';
+    $CFG->session_redis_acquire_lock_timeout = 120;
+    $CFG->session_redis_lock_expire = 7200;
+}
+
+// Arquivos (filedir) num bucket S3 privado (Garage) via tool_objectfs.
+// Endpoint por IP: o SDK da AWS usa path-style sozinho (o Garage exige).
+// Cache, temp, sessões etc. continuam no dataroot local.
+if ($env('MOODLE_S3_BUCKET')) {
+    $CFG->alternative_file_system_class = '\tool_objectfs\s3_file_system';
+    $CFG->forced_plugin_settings['tool_objectfs'] = [
+        'filesystem'          => '\tool_objectfs\s3_file_system',
+        's3_key'              => $env('MOODLE_S3_KEY'),
+        's3_secret'           => $env('MOODLE_S3_SECRET'),
+        's3_bucket'           => $env('MOODLE_S3_BUCKET'),
+        's3_region'           => $env('MOODLE_S3_REGION', 'garage'),
+        's3_base_url'         => $env('MOODLE_S3_ENDPOINT'),
+        'enabletasks'         => 1,
+        'sizethreshold'       => 0,       // envia arquivos de qualquer tamanho
+        'minimumage'          => 0,       // envia sem esperar (padrão: 7 dias)
+        'deletelocal'         => 1,       // apaga a cópia local depois de enviada
+        'consistencydelay'    => 600,
+        'enablepresignedurls' => 0,       // o Garage é interno: tudo passa pelo Moodle
+    ];
 }
 
 // Modo debug para desenvolvimento.
