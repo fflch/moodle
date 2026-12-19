@@ -6,9 +6,14 @@ FROM uspdev/uspdev-php-apache:${PHP_VERSION}
 # redis, memcached, rewrite e ServerName. Aqui só o que falta para o Moodle.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libxslt1-dev \
+    locales \
     mariadb-client \
     && docker-php-ext-install -j"$(nproc)" exif xsl \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# locales usados pelos pacotes de idioma do Moodle (en -> en_AU, pt_br -> pt_BR)
+RUN sed -i -E 's/^# *(en_AU\.UTF-8|en_US\.UTF-8|pt_BR\.UTF-8)/\1/' /etc/locale.gen \
+    && locale-gen
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
 ENV COMPOSER_MEMORY_LIMIT=-1
