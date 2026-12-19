@@ -51,6 +51,12 @@ if ($env('MOODLE_SMTP_HOST')) {
     }
 }
 
+// MOODLE_NOEMAILEVER=1 desativa todo envio de e-mail (o Moodle só registra
+// no log, quando o debug está ligado, o que teria enviado).
+if ($env('MOODLE_NOEMAILEVER')) {
+    $CFG->noemailever = true;
+}
+
 // Sessões no redis (produção, com mais de uma réplica do app).
 if ($env('MOODLE_REDIS_HOST')) {
     $CFG->session_handler_class = '\core\session\redis';
