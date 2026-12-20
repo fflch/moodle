@@ -646,16 +646,16 @@
         },
         {
             "name": "fflch/moodle-theme_fflch",
-            "version": "1.0.3",
+            "version": "1.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/fflch/moodle-theme_fflch.git",
-                "reference": "3c0efb563d6546d52496a80bd438a115d4bae3ba"
+                "reference": "81092ee8421e9ab5850b56a9f9d58bbd3344bb01"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/fflch/moodle-theme_fflch/zipball/3c0efb563d6546d52496a80bd438a115d4bae3ba",
-                "reference": "3c0efb563d6546d52496a80bd438a115d4bae3ba",
+                "url": "https://api.github.com/repos/fflch/moodle-theme_fflch/zipball/81092ee8421e9ab5850b56a9f9d58bbd3344bb01",
+                "reference": "81092ee8421e9ab5850b56a9f9d58bbd3344bb01",
                 "shasum": ""
             },
             "require": {
@@ -690,9 +690,9 @@
             ],
             "support": {
                 "issues": "https://github.com/fflch/moodle-theme_fflch/issues",
-                "source": "https://github.com/fflch/moodle-theme_fflch/tree/1.0.3"
+                "source": "https://github.com/fflch/moodle-theme_fflch/tree/1.0.4"
             },
-            "time": "2026-12-20T00:42:22+00:00"
+            "time": "2026-12-20T00:47:19+00:00"
         },
         {
             "name": "firebase/php-jwt",
