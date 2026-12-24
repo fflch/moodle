@@ -4783,16 +4783,16 @@
         },
         {
             "name": "thiagogomesverissimo/moodle-mod_iassign",
-            "version": "1.0.7",
+            "version": "1.0.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thiagogomesverissimo/moodle-mod_iassign.git",
-                "reference": "1e199d0a9f348119c733664993104c3926f07eb5"
+                "reference": "f928d580bd63654538567cd7931acb2936707f4b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thiagogomesverissimo/moodle-mod_iassign/zipball/1e199d0a9f348119c733664993104c3926f07eb5",
-                "reference": "1e199d0a9f348119c733664993104c3926f07eb5",
+                "url": "https://api.github.com/repos/thiagogomesverissimo/moodle-mod_iassign/zipball/f928d580bd63654538567cd7931acb2936707f4b",
+                "reference": "f928d580bd63654538567cd7931acb2936707f4b",
                 "shasum": ""
             },
             "require": {
@@ -4811,9 +4811,9 @@
             "homepage": "https://github.com/thiagogomesverissimo/moodle-mod_iassign",
             "support": {
                 "issues": "https://github.com/thiagogomesverissimo/moodle-mod_iassign/issues",
-                "source": "https://github.com/thiagogomesverissimo/moodle-mod_iassign/tree/1.0.7"
+                "source": "https://github.com/thiagogomesverissimo/moodle-mod_iassign/tree/1.0.8"
             },
-            "time": "2026-12-24T23:05:21+00:00"
+            "time": "2026-12-24T23:10:08+00:00"
         },
         {
             "name": "uspdev/moodle-block_extensao",
