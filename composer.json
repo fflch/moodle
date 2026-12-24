@@ -40,6 +40,9 @@
         "moodle/composer-installer": "*",
         "moodle/moodle": "^5.3",
         "moodle/moodle-composer-scaffold": "*",
+        "thiagogomesverissimo/moodle-block_iassign_block": "^1.0",
+        "thiagogomesverissimo/moodle-filter_iassign_filter": "^1.0",
+        "thiagogomesverissimo/moodle-mod_iassign": "^1.0",
         "uspdev/moodle-block_extensao": "^1.0"
     },
     "minimum-stability": "stable",

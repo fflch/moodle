@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9aa2dbd4c537e289706374612d2241e1",
+    "content-hash": "2b6477fe2fd64e63a54a52110f8aa5b8",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -4714,6 +4714,109 @@
             "time": "2026-12-15T14:11:19+00:00"
         },
         {
+            "name": "thiagogomesverissimo/moodle-block_iassign_block",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thiagogomesverissimo/moodle-block_iassign_block.git",
+                "reference": "a93e402bbe94e0ad2b1fd125965d56ac9b35117f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thiagogomesverissimo/moodle-block_iassign_block/zipball/a93e402bbe94e0ad2b1fd125965d56ac9b35117f",
+                "reference": "a93e402bbe94e0ad2b1fd125965d56ac9b35117f",
+                "shasum": ""
+            },
+            "require": {
+                "moodle/composer-installer": "*",
+                "moodle/moodle": "^5.3"
+            },
+            "type": "moodle-block",
+            "extra": {
+                "installer-name": "iassign_block"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "iAssign block for Moodle",
+            "homepage": "https://github.com/thiagogomesverissimo/moodle-block_iassign_block",
+            "support": {
+                "issues": "https://github.com/thiagogomesverissimo/moodle-block_iassign_block/issues",
+                "source": "https://github.com/thiagogomesverissimo/moodle-block_iassign_block/tree/1.0.2"
+            },
+            "time": "2026-12-24T19:05:51+00:00"
+        },
+        {
+            "name": "thiagogomesverissimo/moodle-filter_iassign_filter",
+            "version": "1.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thiagogomesverissimo/moodle-filter_iassign_filter.git",
+                "reference": "26a7f3a9be27cb73c2fd2e6d6a83897ee2b7ab0f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thiagogomesverissimo/moodle-filter_iassign_filter/zipball/26a7f3a9be27cb73c2fd2e6d6a83897ee2b7ab0f",
+                "reference": "26a7f3a9be27cb73c2fd2e6d6a83897ee2b7ab0f",
+                "shasum": ""
+            },
+            "require": {
+                "moodle/composer-installer": "*",
+                "moodle/moodle": "^5.3"
+            },
+            "type": "moodle-filter",
+            "extra": {
+                "installer-name": "iassign_filter"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "iAssign filter for Moodle",
+            "homepage": "https://github.com/thiagogomesverissimo/moodle-filter_iassign_filter",
+            "support": {
+                "issues": "https://github.com/thiagogomesverissimo/moodle-filter_iassign_filter/issues",
+                "source": "https://github.com/thiagogomesverissimo/moodle-filter_iassign_filter/tree/1.0.2"
+            },
+            "time": "2026-12-24T19:13:13+00:00"
+        },
+        {
+            "name": "thiagogomesverissimo/moodle-mod_iassign",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thiagogomesverissimo/moodle-mod_iassign.git",
+                "reference": "6c24bd833d081930c4beb6c3d96584c83059aa78"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thiagogomesverissimo/moodle-mod_iassign/zipball/6c24bd833d081930c4beb6c3d96584c83059aa78",
+                "reference": "6c24bd833d081930c4beb6c3d96584c83059aa78",
+                "shasum": ""
+            },
+            "require": {
+                "moodle/composer-installer": "*",
+                "moodle/moodle": "^5.3"
+            },
+            "type": "moodle-mod",
+            "extra": {
+                "installer-name": "iassign"
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "iAssign (Interactive Assignment) activity module for Moodle",
+            "homepage": "https://github.com/thiagogomesverissimo/moodle-mod_iassign",
+            "support": {
+                "issues": "https://github.com/thiagogomesverissimo/moodle-mod_iassign/issues",
+                "source": "https://github.com/thiagogomesverissimo/moodle-mod_iassign/tree/1.0.4"
+            },
+            "time": "2026-12-24T20:18:04+00:00",
+            "published-time": "2026-12-24T20:18:10+00:00"
+        },
+        {
             "name": "uspdev/moodle-block_extensao",
             "version": "1.0.2",
             "source": {
@@ -4779,5 +4882,5 @@
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
